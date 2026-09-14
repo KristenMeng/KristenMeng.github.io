@@ -1,0 +1,69 @@
+<meta charset="UTF-8">
+<title>Maze of Imagination — Kristen Meng</title>
+<meta name="description" content="Robotic 3D Clay Printing: Crafting Fused Polyhedra — space-filling geometry with computer-vision-triggered lighting.">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Kristen Meng</a>
+    <nav class="main-nav">
+      <a href="../work.html" class="active">Work</a>
+      <a href="../about.html">About</a>
+      <a class="btn-resume" href="../assets/resume/Kristen_Meng_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="proj-hero">
+    <div class="wrap">
+      <a class="back" href="../work.html">← All Work</a>
+      <div class="tags">Robotic Fabrication · Digital Fabrication · Computer Vision</div>
+      <h1>Maze of Imagination</h1>
+      <p class="subtitle">Robotic 3D Clay Printing: Crafting Fused Polyhedra.</p>
+
+      <div class="proj-meta">
+        <div><span>Year</span>2023</div>
+        <div><span>Advisor</span>Andrew Saunders</div>
+        <div><span>Team</span>With Sizhe Wang, Shenaia Turner &amp; Riddharth Jain</div>
+        <div><span>Context</span>University of Pennsylvania</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj-body">
+    <div class="wrap">
+      <p>Inspired by Robinson Fredenthal's space-filling geometries, this project combines tetrahedra and octahedra into a robotically 3D-printed clay system — developing complex, structurally-supported polyhedral shapes and validating them with full-scale prototypes, from clay mixing through 3D printing, firing, and glazing.</p>
+      <p>I worked on the computational design workflow, built in Rhino → Grasshopper → an ABB 4600 robot controller, that turns a target geometry into printable contour curves and toolpaths. A key problem was that printing directly from the digital geometry's contours didn't account for the clay extruder's nozzle width, so blocks wouldn't fit together; I developed an offset strategy that compensates for nozzle radius so the printed pieces assemble correctly.</p>
+      <p>To make the piece interactive, I integrated a Pixy2 camera with an Arduino to detect the colors people were wearing and trigger corresponding NeoPixel lighting inside the printed structure. We also explored AI-generated micro-relief textile patterns — using deep learning to propose alternative surface logics for the printed clay blocks, in contrast to the usual rigid geometric patterning.</p>
+    </div>
+  </section>
+
+  <section class="proj-gallery">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+      <img src="../assets/images/maze-of-imagination/01.jpg" alt="Maze of Imagination project overview">
+      <img src="../assets/images/maze-of-imagination/02.jpg" alt="References, individual work, and computational design workflow">
+      <img src="../assets/images/maze-of-imagination/03.jpg" alt="Offset strategy and prototype design and assembly">
+      <img src="../assets/images/maze-of-imagination/04.jpg" alt="Courtyard design and human interaction lighting system">
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="proj-nav">
+      <a href="de-laminas.html">← De-Laminas</a>
+      <a href="clay-printing-workshop.html">Next: Clay Printing Workshop →</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="mailto:mengy7267@gmail.com">mengy7267@gmail.com</a>
+      <a href="https://www.linkedin.com/in/kristen-meng-leed-ga-b4aa1a289" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/KristenMeng" target="_blank" rel="noopener">GitHub</a>
+      <a href="../assets/resume/Kristen_Meng_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+    <div class="copyright">© 2026 Kristen Meng</div>
+  </div>
+</footer>

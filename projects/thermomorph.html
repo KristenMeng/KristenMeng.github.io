@@ -1,0 +1,77 @@
+<meta charset="UTF-8">
+<title>Thermomorph — Kristen Meng</title>
+<meta name="description" content="Localized Multi-Pass Robotic Thermoforming — a moldless, multi-draft-angle approach to PETG sheet forming. Published, CAADRIA 2025.">
+<link rel="stylesheet" href="../assets/css/style.css">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Kristen Meng</a>
+    <nav class="main-nav">
+      <a href="../work.html" class="active">Work</a>
+      <a href="../about.html">About</a>
+      <a class="btn-resume" href="../assets/resume/Kristen_Meng_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="proj-hero">
+    <div class="wrap">
+      <a class="back" href="../work.html">← All Work</a>
+      <div class="tags">Robotic Fabrication · Computational Design · Published Research</div>
+      <h1>Thermomorph</h1>
+      <p class="subtitle">Localized Multi-Pass Robotic Thermoforming — a gesture-based, moldless approach to multi-draft-angle PETG sheet forming.</p>
+
+      <div class="proj-meta">
+        <div><span>Year</span>2024</div>
+        <div><span>Advisor</span>Robert Stuart-Smith</div>
+        <div><span>Team</span>With Claudia Campuzano &amp; Sizhe Wang</div>
+        <div><span>Context</span>University of Pennsylvania</div>
+        <div><span>Published</span>CAADRIA 2025, Tokyo</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj-body">
+    <div class="wrap">
+      <p>Thermoplastic building envelopes are usually formed with single-use molds, which lock designs into a single draft angle and make complex, variable geometry expensive to produce. This project develops a robotic thermoforming process that is moldless and supports multiple draft angles on the same panel, opening up geometric freedom that conventional thermoforming can't offer.</p>
+      <p>I helped design a dual-mode robot end-effector that combines a localized heat gun, a forming tip, and an Arduino-controlled infrared thermocouple sensor, with two calibrated tool-center-points and 90° automatic indexing so the robot can switch between heating and forming mid-sequence. To predict how the material would behave before fabrication, I built a fabrication-aware simulation in Grasshopper using Flexhopper and Python, modeling heat distribution and deformation and validating it against 3D scans of the physical panels.</p>
+      <p>We tested the workflow on a full-scale, five-panel PETG prototype (0.8 × 1.6 m), using an ABB IRB 4600-60 robot with RobotStudio/RAPID, and the workflow supports multi-robot coordination to reduce manual repositioning. The result: a 60% reduction in forming time and an average geometric deviation of just 1.61 ± 1.18 mm across the panels, assembled on site with AR guidance built in Unity.</p>
+      <p>This work is published in the CAADRIA 2025 Proceedings (Tokyo, Japan).</p>
+      <div class="proj-links">
+        <a class="pill-link" href="https://papers.cumincad.org/cgi-bin/works/paper/caadria2025_864" target="_blank" rel="noopener">Read the paper →</a>
+        <a class="pill-link" href="../assets/resume/caadria2025_thermomorph.pdf" target="_blank" rel="noopener">Download PDF</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj-gallery">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+      <img src="../assets/images/thermomorph/01.jpg" alt="Thermomorph project overview">
+      <img src="../assets/images/thermomorph/02.jpg" alt="Localized robotic thermoforming process and ornamental features">
+      <img src="../assets/images/thermomorph/03.jpg" alt="Heating parameters and temperature control">
+      <img src="../assets/images/thermomorph/04.jpg" alt="End-effector tool design and simulation model">
+      <img src="../assets/images/thermomorph/05.jpg" alt="Prototype fabrication and time/energy specification">
+      <img src="../assets/images/thermomorph/06.jpg" alt="Multi-part assembled prototype, AR assembly, and micro-factory application">
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="proj-nav">
+      <a href="../work.html">← All Work</a>
+      <a href="de-laminas.html">Next: De-Laminas →</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="mailto:mengy7267@gmail.com">mengy7267@gmail.com</a>
+      <a href="https://www.linkedin.com/in/kristen-meng-leed-ga-b4aa1a289" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/KristenMeng" target="_blank" rel="noopener">GitHub</a>
+      <a href="../assets/resume/Kristen_Meng_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+    <div class="copyright">© 2026 Kristen Meng</div>
+  </div>
+</footer>
