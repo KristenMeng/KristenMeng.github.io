@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape Grammar or Parametric Model? — Kristen Meng</title>
+<meta name="description" content="A controlled comparison of a 69-rule shape grammar and a parametric model for Amsterdam canal-house facades, including LLM control. Interactive demo.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Kristen Meng</a>
+    <nav class="main-nav">
+      <a href="../work.html" class="active">Work</a>
+      <a href="../about.html">About</a>
+      <a class="btn-resume" href="../assets/resume/Kristen_Meng_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="proj-hero">
+    <div class="wrap">
+      <a class="back" href="../work.html">← All Work</a>
+      <div class="tags">Shape Computation · AI · Research in progress</div>
+      <h1>Shape Grammar or Parametric Model? <span class="badge">New</span></h1>
+      <p class="subtitle">A controlled comparison of two ways to automate Amsterdam canal-house facades: an executable 69-rule shape grammar and a parametric model built to draw the same facades point for point.</p>
+      <div class="proj-meta"><div><span>Year</span>Fall 2026</div><div><span>Advisor</span>Prof. Athanassios Economou</div><div><span>Context</span>ARCH 6508 Shape Grammars → journal manuscript</div><div><span>Tools</span>Shape Machine, Rhino, Python, Grasshopper, LLM APIs</div><div><span>Status</span>Manuscript in preparation for <i>Automation in Construction</i></div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:28px;padding-bottom:0">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><div class="num">69</div><div class="lbl">grammar rules in Shape Machine, 13 parameters, 5 gable types</div></div>
+        <div class="stat"><div class="num">275/275</div><div class="lbl">parameter sets drawn identically by grammar and parametric model</div></div>
+        <div class="stat"><div class="num">540/542</div><div class="lbl">design requirements met when an LLM wrote <b>rule plans</b></div></div>
+        <div class="stat"><div class="num">507/542</div><div class="lbl">met when it wrote <b>parameter values</b> — the ceiling any parameter set can reach</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;padding-bottom:0">
+    <div class="wrap">
+      <div class="section-label">Try it — derive a facade</div>
+      <div class="demo" id="canal-demo">
+        <div class="stage"><svg role="img" aria-label="Interactive canal-house facade"></svg></div>
+        <div class="panel">
+          <div class="ctl-row">
+            <button class="ctl-btn solid" data-play>▶ Play derivation</button>
+            <button class="ctl-btn" data-random>Random facade</button>
+            <button class="ctl-btn" data-reset>Clear edits</button>
+          </div>
+          <label class="slider">Bays <input type="range" name="bays" min="1" max="4" value="3"><output>3</output></label>
+          <label class="slider">Floors <input type="range" name="floors" min="2" max="5" value="3"><output>3</output></label>
+          <div><h4 style="margin-bottom:8px">Gable</h4><div class="seg">
+            <button data-gable="step">Stepped</button><button data-gable="neck">Neck</button><button data-gable="bell">Bell</button><button data-gable="cornice">Cornice</button><button data-gable="point">Spout</button>
+          </div></div>
+          <div class="ctl-row">
+            <div class="seg"><button data-win="sash">Sash 6/6</button><button data-win="cross">Cross</button></div>
+            <div class="seg"><button data-orn="claw">Claw</button><button data-orn="volute">Volute</button></div>
+          </div>
+          <div><h4 style="margin-bottom:6px">Stages</h4><ul class="rule-list" data-rules></ul></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div><h4 style="margin-bottom:6px">Parameter vector</h4><table class="param-table"><tbody data-params></tbody></table></div>
+            <div><h4 style="margin-bottom:6px">Rule plan</h4><ol class="rule-list" data-plan style="padding-left:0;list-style:none;font-size:12.5px"></ol></div>
+          </div>
+          <p class="note" data-editnote style="margin:0"></p>
+        </div>
+      </div>
+      <p class="demo-caption">A simplified browser re-drawing of the grammar's six stages. While the derivation runs, coloured lines are the grammar's <b>labels</b> (pink facade edge, green bay and floor lines, orange growth front, cyan opening markers, red ornament markers); termination turns them to ink. The real grammar runs in Shape Machine inside Rhino.</p>
+    </div>
+  </section>
+
+  <section class="proj-body" style="padding-top:12px">
+    <div class="wrap">
+      <h3>The question</h3>
+      <p>Most design automation in architecture is parametric: a dataflow graph in Grasshopper or Dynamo where a few input values propagate to geometry. Shape grammars automate design differently — a rule applies wherever its left-hand shape can be found in the drawing, including in parts nobody drew as such. Interpreters like Shape Machine now make grammars executable in the same CAD tools, so a designer has a real choice between the two. But the two are almost never built for the same task and measured on it.</p>
+      <p>I built both for one facade family. Starting from an executable 69-rule Shape Machine grammar of Amsterdam canal houses, I wrote a parametric model in Python and as a Grasshopper definition that calls the same drawing functions with the same parameters. Inside the designed ranges, the two draw the same facade for <b>275 of 275</b> tested parameter sets — so every difference measured afterwards is a difference between the two ways of automating, not between two designs.</p>
+      <h3>Six dimensions</h3>
+      <p>The comparison covers design space and emergence, cost of six fixed modification tasks, work on edited and foreign drawings, validity inside and outside the ranges, definition size and run time, and — new — how well a large language model can drive each system from a text description.</p>
+      <ul>
+        <li><b>Modification cost was similar</b>, but grammar edits interacted with other rules through matching.</li>
+        <li><b>Only the grammar</b> could continue designs from edited drawings and find its own components in foreign drawings.</li>
+        <li><b>LLM control.</b> Given 60 text descriptions, an LLM that wrote rule sequences met 540 of 542 requirements, including all 35 cell-wise or asymmetric deviations; writing parameter values it met 507 — exactly the best any parameter set can reach. The same freedom let rule plans omit components, so fewer were valid. A smaller open-weight model (Qwen3-8B) also met more deviations with rule plans (21 vs 3 of 35) but fewer requirements overall, because it mixed up rule codes and cell coordinates.</li>
+        <li><b>Testability.</b> A headless runner tags every curve with the rule that drew it, so an automatic validity checker can find defects that follow from matching semantics and are invisible in any single drawing.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="proj-gallery" style="padding-top:0">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+      <figure style="margin:0"><img src="../assets/images/canal-house/gallery.png" alt="Grid of generated canal-house facades: five gable types by one to four bays" loading="lazy"><figcaption class="demo-caption" style="margin-top:8px">Generated facades — five gable types × one to four bays.</figcaption></figure>
+      <figure style="margin:0"><img src="../assets/images/canal-house/derivation.png" alt="Step-by-step derivation of a canal-house facade" loading="lazy"><figcaption class="demo-caption" style="margin-top:8px">One derivation, stage by stage.</figcaption></figure>
+      <figure style="margin:0"><img src="../assets/images/canal-house/checker-defects.png" alt="Diagram of indeterminate T and L markers under similarity matching and their repair" loading="lazy"><figcaption class="demo-caption" style="margin-top:8px">What the automatic checker found: T- and L-shaped markers are indeterminate under similarity, so gable components shrink or vanish as width changes. A closed-triangle marker fixes it.</figcaption></figure>
+      <figure style="margin:0"><img src="../assets/images/canal-house/gable-evolution.png" alt="Gable types written as rule transformations compared with construction dates" loading="lazy"><figcaption class="demo-caption" style="margin-top:8px">Gable types written as transformations of one rule, compared with dated Amsterdam monument records.</figcaption></figure>
+      <figure style="margin:0"><img src="../assets/images/canal-house/component-layers.png" alt="Component layers of the canal-house grammar" loading="lazy"><figcaption class="demo-caption" style="margin-top:8px">Component layers: every curve records which rule family drew it.</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="proj-nav">
+      <a href="../work.html">← All Work</a>
+      <a href="llm-judge-reliability.html">Next: LLM Judges for Code Patches →</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="mailto:mengy7267@gmail.com">mengy7267@gmail.com</a>
+      <a href="https://www.linkedin.com/in/kristen-meng-leed-ga-b4aa1a289" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/KristenMeng" target="_blank" rel="noopener">GitHub</a>
+      <a href="../assets/resume/Kristen_Meng_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+    <div class="copyright">© 2026 Kristen Meng</div>
+  </div>
+</footer>
+<script src="../assets/js/canal-house.js"></script>
+</body>
+</html>

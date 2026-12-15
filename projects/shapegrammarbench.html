@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShapeGrammarBench — Kristen Meng</title>
+<meta name="description" content="A benchmark design for testing whether language models can execute shape grammars: sub-shape matching, rule execution and state tracking.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Kristen Meng</a>
+    <nav class="main-nav">
+      <a href="../work.html" class="active">Work</a>
+      <a href="../about.html">About</a>
+      <a class="btn-resume" href="../assets/resume/Kristen_Meng_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="proj-hero">
+    <div class="wrap">
+      <a class="back" href="../work.html">← All Work</a>
+      <div class="tags">AI Evaluation · Shape Computation · Proposal</div>
+      <h1>ShapeGrammarBench <span class="badge">In progress</span></h1>
+      <p class="subtitle">Can language models execute shape grammars? A benchmark design that separates finding a sub-shape from applying a rule and tracking state — including sub-shapes that were never drawn as objects.</p>
+      <div class="proj-meta"><div><span>Year</span>Fall 2026 – ongoing</div><div><span>Context</span>CSE 8803 proposal → research direction</div><div><span>Advisor</span>Prof. Athanassios Economou</div><div><span>Status</span>Designed; pilot planned for winter 2026–27</div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:28px;padding-bottom:0">
+    <div class="wrap">
+      <div class="section-label">Puzzle — how many squares?</div>
+      <div class="demo" id="emerge">
+        <div class="stage" style="background:#fff"><svg viewBox="0 0 320 320" role="img" aria-label="Two overlapping squares"></svg></div>
+        <div class="panel">
+          <p style="margin:0;font-size:15px">Two squares were drawn. <b>How many squares are in this drawing?</b></p>
+          <div class="quiz seg"><button data-ans="2">2</button><button data-ans="3">3</button><button data-ans="4">4</button></div>
+          <p class="quiz-msg" id="emerge-msg"></p>
+          <div class="ctl-row"><button class="ctl-btn solid" id="emerge-apply">Apply a rule to it</button><button class="ctl-btn" id="emerge-reset">Reset</button></div>
+        </div>
+      </div>
+      <p class="demo-caption">Emergence is what makes shape grammars different from string or graph rewriting: a rule can match any part of the drawing, including parts nobody drew.</p>
+    </div>
+  </section>
+
+  <section class="proj-body" style="padding-top:12px">
+    <div class="wrap">
+      <h3>Motivation</h3>
+      <p>LLMs follow instructions and reason over several steps, but recent benchmarks (LogicGame, StateAct, GeoGramBench) show they remain unreliable at executing formal rules over a changing state, and weak at reasoning from programs to geometry. Shape grammars are an unusually clean test: applying one rule means finding a geometric embedding of the left-hand shape — possibly an emergent one — rewriting it, and reasoning over the new drawing. Prior work combining LLMs and design grammars uses the model to <i>write</i> grammars; this benchmark tests the model as the <i>executor</i>.</p>
+      <h3>Design</h3>
+      <ul>
+        <li><b>Synthetic, verifiable tasks.</b> Straight-line shapes on an integer grid, one rewrite rule each, and a deterministic Python evaluator that enumerates embeddings, applies rules and canonicalises states — so every answer is checked exactly and the tasks cannot have been seen in training.</li>
+        <li><b>Paired conditions.</b> Every instance is posed twice: with the embedding <i>given</i> (pure execution) and <i>hidden</i> (the model must find the match first). The gap isolates matching difficulty.</li>
+        <li><b>Single- and multi-step.</b> One application, or two to four in sequence, to measure state tracking.</li>
+        <li><b>Prompting protocols.</b> Direct answer vs. a structured protocol that separates matching, rewriting, state update and verification.</li>
+        <li><b>Hypotheses.</b> H1: accuracy drops when the embedding is hidden. H2: structured reasoning helps most on multi-step tasks.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="padding-top:0;padding-bottom:0">
+    <div class="wrap">
+      <div class="section-label">What a task looks like</div>
+      <div class="ctl-row" style="margin-bottom:12px"><div class="seg"><button data-card="known">Known embedding</button><button data-card="hidden">Hidden embedding</button></div></div>
+      <pre id="task-card" style="background:#111;color:#f3f3f3;border-radius:12px;padding:20px 22px;font-size:13px;line-height:1.55;overflow:auto;margin:0 0 12px"></pre>
+      <p class="demo-caption" style="margin-top:4px">Illustrative format. Geometry is given as vertices and segments rather than images, to separate reasoning from perception; image input is a planned extension.</p>
+      <p class="note">Status: the benchmark is designed and preregistered on paper, but no model results yet. A 40–60-task pilot on open and commercial models is planned for winter 2026–27. Results will be posted here.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="proj-nav">
+      <a href="procedural-worlds.html">← Procedural Worlds in Unity</a>
+      <a href="shape-grammar-studies.html">Next: Shape Grammar Studies →</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="mailto:mengy7267@gmail.com">mengy7267@gmail.com</a>
+      <a href="https://www.linkedin.com/in/kristen-meng-leed-ga-b4aa1a289" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/KristenMeng" target="_blank" rel="noopener">GitHub</a>
+      <a href="../assets/resume/Kristen_Meng_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+    <div class="copyright">© 2026 Kristen Meng</div>
+  </div>
+</footer>
+<script src="../assets/js/sgb.js"></script>
+</body>
+</html>
