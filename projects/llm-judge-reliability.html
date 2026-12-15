@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Judges for Code Patches — Kristen Meng</title>
+<meta name="description" content="A preregistered study of LLM-judge reliability on 299 SWE-bench Verified patches: rubrics, self-consistency and multi-judge voting.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Kristen Meng</a>
+    <nav class="main-nav">
+      <a href="../work.html" class="active">Work</a>
+      <a href="../about.html">About</a>
+      <a class="btn-resume" href="../assets/resume/Kristen_Meng_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="proj-hero">
+    <div class="wrap">
+      <a class="back" href="../work.html">← All Work</a>
+      <div class="tags">AI Evaluation · LLM-as-a-Judge · Team project</div>
+      <h1>Can LLM Judges Tell If a Code Patch Works? <span class="badge">New</span></h1>
+      <p class="subtitle">A preregistered study of whether structured rubrics, self-consistency and multi-judge voting make LLM judges reliable at predicting if coding-agent patches pass SWE-bench Verified tests. They did not — and the way they failed is the finding.</p>
+      <div class="proj-meta"><div><span>Year</span>Fall 2026</div><div><span>Course</span>CSE 8803 Language Models &amp; Language Agents</div><div><span>Team</span>With Ava Zheer Wang &amp; Yanbin Cheng</div><div><span>My role</span>Judging harness, rubric &amp; prompt design, self-consistency runs, multi-model runner</div><div><span>Stack</span>Python, LLM APIs, SWE-bench Verified</div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:28px;padding-bottom:0">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><div class="num">299</div><div class="lbl">agent-written patches from SWE-bench Verified, labelled by the official test harness</div></div>
+        <div class="stat"><div class="num">~4,800</div><div class="lbl">judge calls across three judge models</div></div>
+        <div class="stat"><div class="num">+1.7 pp</div><div class="lbl">gain of the 15-call full protocol over a single judge (CI crosses zero)</div></div>
+        <div class="stat"><div class="num">61–65%</div><div class="lbl">of failing patches were judged as passing</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0;padding-bottom:0">
+    <div class="wrap">
+      <div class="section-label">Five protocols, compared on the same patches</div>
+      <div class="pipeline" id="protocols"></div>
+      <p class="pipeline-detail" id="protocol-detail"></p>
+
+      <div class="section-label">Result</div>
+      <div class="chart-box" id="acc-chart"></div>
+      <p class="demo-caption" style="margin-top:0">Agreement with executable ground truth. The preregistered success criterion was +10 percentage points over the baseline; the full protocol reached +1.7 pp at 15× the cost. Hover the bars for values.</p>
+
+      <div class="section-label">Where it fails: false accepts</div>
+      <div class="chart-box">
+        <p style="margin:0 0 6px;font-size:15px">Of every <b>100 patches that fail the tests</b>, the judges accepted <b><span id="fpr-out">63</span></b>.</p>
+        <label class="slider" style="max-width:520px">False-accept rate <input type="range" id="fpr" min="61" max="65" value="63"><output id="fpr-pct">63%</output></label>
+        <div class="waffle" id="waffle"></div>
+        <p class="demo-caption" style="margin:6px 0 0">Range across the three judge models: 61–65%. Different judges tended to let the <i>same</i> failing patches through, which is why adding more judges and more votes barely helped.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj-body" style="padding-top:24px">
+    <div class="wrap">
+      <h3>Why it matters</h3>
+      <p>LLM judges are increasingly used to grade agent output where running tests is expensive or impossible. Coding benchmarks with executable tests let us check those judges against ground truth. We asked a simple question: do the standard reliability tricks — structured rubrics (G-Eval, Prometheus), repeated sampling, and juries of models — make a judge's pass/fail call on a repository-level patch more trustworthy?</p>
+      <p>We fixed the dataset, prompts, context selection, sampling settings and success criterion in a preregistration before running anything. The answer was a clear negative: no technique beat the single-judge baseline by the preregistered margin, and the dominant error was over-acceptance of plausible-looking but wrong patches. Because judges made correlated mistakes, aggregation could not average them away.</p>
+      <h3>What I built</h3>
+      <ul>
+        <li>The judging harness: deterministic context selection from the files a patch touches, a fixed token budget, and identical inputs across protocols.</li>
+        <li>Rubric and prompt design, and the self-consistency experiments (five samples, majority vote).</li>
+        <li>The multi-model runner and vote aggregation used by the multi-judge and full protocols.</li>
+      </ul>
+      <h3>Next</h3>
+      <p>Re-running the baseline and full protocol with stronger frontier judges, and analysing what the commonly accepted failing patches have in common, to turn the course report into a workshop paper.</p>
+      <div class="proj-links">
+        <a class="pill-link" href="#" aria-disabled="true" title="Placeholder — add the report link once the team agrees to publish">Report (coming soon)</a>
+        <a class="pill-link" href="#" aria-disabled="true" title="Placeholder — add the repo link once it is public">Code (coming soon)</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="proj-nav">
+      <a href="canal-house-grammar.html">← Shape Grammar or Parametric Model?</a>
+      <a href="procedural-worlds.html">Next: Procedural Worlds in Unity →</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="mailto:mengy7267@gmail.com">mengy7267@gmail.com</a>
+      <a href="https://www.linkedin.com/in/kristen-meng-leed-ga-b4aa1a289" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/KristenMeng" target="_blank" rel="noopener">GitHub</a>
+      <a href="../assets/resume/Kristen_Meng_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+    <div class="copyright">© 2026 Kristen Meng</div>
+  </div>
+</footer>
+<script src="../assets/js/llm-judge.js"></script>
+</body>
+</html>
