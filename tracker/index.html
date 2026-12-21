@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>学术会议投稿工作台</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band" style="padding-bottom:0">
+ <div class="top"><h1>学术会议投稿工作台</h1><button id="next" hidden></button></div>
+ <svg id="art" viewBox="0 0 1200 110" preserveAspectRatio="xMinYMax slice" aria-hidden="true"></svg>
+ <div class="scroll"><nav id="nav"><a href="#overview">总览</a><a href="#strategy">投稿评分</a><a href="#board">论文看板</a><a href="#timeline">时间线</a><a href="#papers">论文库</a><a href="#toolkit">资源中心</a></nav></div>
+ <p id="msg" role="status">正在读取数据……</p>
+</header>
+<section id="gate" class="band" hidden>
+ <h2>先连接你的数据</h2>
+ <p>你的投稿数据存在 GitHub 的私有仓库 submission-tracker 里，这个网页本身没有任何数据。每台设备第一次打开时，要粘贴一把你自己生成的钥匙。</p>
+ <ol>
+  <li><a href="https://github.com/settings/personal-access-tokens/new?name=submission-tracker&amp;description=Read+and+save+my+submission+tracker&amp;target_name=KristenMeng&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">打开 GitHub 的钥匙页面</a>，名称、有效期和权限已经填好。</li>
+  <li>在 Repository access 里选 Only select repositories，再选 <b>submission-tracker</b>，只选这一个。</li>
+  <li>点最下面的 Generate token，复制生成的那串字，粘贴到这里。</li>
+ </ol>
+ <form id="gform"><label for="key">钥匙</label><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_……"><button class="main">连接</button></form>
+ <p id="gerr" role="alert" hidden></p>
+ <p class="hint">钥匙只存在这个浏览器里。不要在公用电脑上连接。</p>
+</section>
+<main>
+<div class="view" id="v-overview">
+<section class="band" style="padding-bottom:0"><div class="stats" id="stats"></div><h2>今天的重点</h2><div class="focus" id="focus"></div></section>
+<section class="band" style="padding-top:0">
+ <div class="scroll"><div id="months" style="margin-top:0"></div></div>
+ <div class="cal">
+  <div>
+   <div class="bar"><h2 id="mt"></h2>
+    <label><input type="checkbox" id="only">只看截止日</label>
+    <button id="prev" aria-label="上个月">←</button><button id="now">今天</button><button id="nxt" aria-label="下个月">→</button></div>
+   <div class="grid" id="grid"></div>
+   <div class="key"><span class="chip dl now">7 天内截止</span><span class="chip dl">截止日</span><span class="chip dl est">估计或暂定</span><span class="chip mine">个人截止</span><span class="chip res">等结果</span><span class="chip">会议等</span></div>
+  </div>
+  <div>
+   <div class="bar" style="margin:0"><h2 id="lt">接下来的截止日</h2></div>
+   <ul id="list"></ul>
+   <button id="addD" style="margin-top:12px">＋ 添加日期</button>
+   <p class="hint">没写时区的截止，建议提前一天交。</p>
+  </div>
+ </div>
+</section>
+<section class="band t">
+ <div class="tools"><h2>会议和投稿进度</h2>
+  <select id="fp" aria-label="按论文筛选"></select>
+  <select id="fs" aria-label="按状态筛选"><option value="live">进行中和待定</option><option value="all">全部</option><option value="work">只看在准备的</option><option value="done">已结束或不投</option></select>
+  <button id="addV" class="main">＋ 添加投稿目标</button></div>
+ <table><thead><tr><th class="c1">会议或期刊</th><th class="c2">正稿截止</th><th class="c3">Workshop 截止</th><th class="c5">个人截止</th><th class="c4">我的进度</th><th>下一步</th></tr></thead><tbody id="rows"></tbody></table>
+ <p class="hint" id="empty" hidden>没有符合筛选条件的投稿目标。</p>
+ <p class="hint">「个人截止」「我的进度」「下一步」可以直接改，改完自动保存。点名称看完整档案和检查清单。</p>
+</section></div>
+<section class="view band" id="v-strategy" hidden><div class="tools"><h2>该把时间投在哪里</h2></div><p>每项 1 到 5 分，5 分最好。初始分数只是估计，请按你的判断改。</p><div class="info" style="margin:16px 0"><b>权重（%）</b><div class="sc" id="weights" style="max-width:640px;margin-top:6px"></div><div class="hint" id="wsum"></div></div><div id="ranks"></div></section>
+<section class="view band" id="v-board" hidden><div class="tools"><h2>每篇论文走到哪一步</h2><button class="main" data-open="v">＋ 添加投稿</button></div><div class="board" id="cols"></div><p class="hint">拖动卡片，或用卡片里的选项换阶段。</p></section>
+<section class="view band" id="v-timeline" hidden><div class="tools"><h2>从截止日倒推的工作量</h2></div><div class="scroll"><div class="tl" id="tl"></div></div><p class="hint">每条是截止前 42 天的准备期，橙色竖线是截止日，红线是今天，斜纹表示日期未定。</p><div class="tools" style="margin-top:32px"><h2>倒推计划</h2><select id="ps" aria-label="选择投稿"></select></div><ol class="plan" id="plan"></ol></section>
+<section class="view band" id="v-papers" hidden><div class="tools"><h2>我有哪些成果可以写</h2><button class="main" data-open="p">＋ 添加论文</button></div><div class="cards" id="plist"></div></section>
+<section class="view band" id="v-toolkit" hidden><div class="tools"><h2>投稿资源</h2><button class="main" data-open="k">＋ 添加资源</button></div><div class="cards" id="kit"></div></section>
+</main>
+<footer class="band"><p class="hint">改动会保存到你的私有仓库，每次保存都能在<a href="https://github.com/KristenMeng/submission-tracker/commits/HEAD/data.json" target="_blank" rel="noopener">修改记录</a>里找回。</p><button id="leave">断开这台设备</button></footer>
+<dialog id="dlg"><form id="form" novalidate></form></dialog>
+<div id="toast" role="status" hidden><span></span><button>撤销</button></div>
+
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
