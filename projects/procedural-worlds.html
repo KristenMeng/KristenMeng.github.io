@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procedural Worlds in Unity — Kristen Meng</title>
+<meta name="description" content="Four procedural generators in Unity/C#: streets, buildings, Bézier creatures and reef flocking — with live browser sketches.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Kristen Meng</a>
+    <nav class="main-nav">
+      <a href="../work.html" class="active">Work</a>
+      <a href="../about.html">About</a>
+      <a class="btn-resume" href="../assets/resume/Kristen_Meng_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="proj-hero">
+    <div class="wrap">
+      <a class="back" href="../work.html">← All Work</a>
+      <div class="tags">Procedural Generation · Unity · C#</div>
+      <h1>Procedural Worlds in Unity <span class="badge">New</span></h1>
+      <p class="subtitle">Four generators written from scratch in C#: a street network with runtime road meshes, a district of buildings, Bézier-patch creatures, and a reef flocking simulation. No imported models — every mesh and texture is built at runtime from a seed.</p>
+      <div class="proj-meta"><div><span>Year</span>Fall 2026</div><div><span>Course</span>CS 8803 Procedural Content Generation</div><div><span>Engine</span>Unity 6.3, Built-in Render Pipeline</div><div><span>Language</span>C#</div><div><span>Reproducible</span>Same seed → same output</div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:28px;padding-bottom:0">
+    <div class="wrap">
+      <div class="section-label">Live sketch — reef flocking</div>
+      <div class="demo">
+        <div class="stage" style="min-height:440px"><canvas id="flock" aria-label="Flocking simulation" style="cursor:pointer"></canvas></div>
+        <div class="panel">
+          <h4>Steering behaviours</h4>
+          <div class="seg">
+            <button data-flock="centering">Flock centering</button>
+            <button data-flock="matching">Velocity matching</button>
+            <button data-flock="avoid">Collision avoidance</button>
+            <button data-flock="wander">Wandering</button>
+            <button data-flock="trails">Trails</button>
+          </div>
+          <label class="slider">Fish <input type="range" id="fish-count" min="10" max="150" value="60"><output>60</output></label>
+          <div class="ctl-row"><button class="ctl-btn solid" id="scatter">Scatter the fish</button></div>
+          <p style="margin:0;color:var(--muted);font-size:13.5px">Turn behaviours off one at a time: without centering the school dissolves, without matching it never aligns, without avoidance fish pile into each other. Scatter them and watch schools re-form, split around the reefs and rejoin downstream.</p>
+        </div>
+      </div>
+      <p class="demo-caption">A JavaScript re-implementation of the Unity project's four toggles, for the browser. The Unity version runs 60 fish around five reefs with animated forked tails.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0;padding-bottom:0">
+    <div class="wrap">
+      <div class="section-label">The four projects</div>
+      <div class="pcg-grid">
+
+        <div class="pcg-item">
+          <div class="ph"><strong>Placeholder</strong>Streets — screen recording (10–20 s)<br><span style="font-size:12px">assets/images/pcg/streets.mp4 · fly-through, top-down then first-person</span></div>
+          <div class="when" style="margin-top:14px">Project 1</div>
+          <h3>Procedural Streets</h3>
+          <p>Randomly spaced streets on a grid, partially deleted, then classified by their neighbours into dead ends, straights, 90° turns, T-junctions and crossings. Each type gets its own runtime mesh — turns from inner and outer arcs, junctions from polygon outlines with curved corners — on a Perlin-noise asphalt texture. A river cuts the grid; up to two ramped bridge meshes cross it.</p>
+        </div>
+
+        <div class="pcg-item">
+          <div class="ph"><strong>Placeholder</strong>Buildings — screen recording (10–20 s)<br><span style="font-size:12px">assets/images/pcg/buildings.mp4 · orbit around the 16-building district, then re-seed</span></div>
+          <div class="when" style="margin-top:14px">Project 2</div>
+          <h3>Procedural Buildings</h3>
+          <p>Sixteen buildings from one seed. Six footprints (rectangle, L, T, U, H, cross), varying section heights and floor counts, gable or hip roofs, two door styles and window proportions, brick ground floors with stucco above, porches on columns, entrance stairs and downspouts — with procedurally generated wall and glass textures.</p>
+        </div>
+
+        <div class="pcg-item">
+          <img src="../assets/images/pcg/creatures-lineup.jpg" alt="Five procedurally generated Bloom Petal creatures rendered in Unity" loading="lazy">
+          <div class="when" style="margin-top:14px">Project 3</div>
+          <h3>Bloom Petal Creatures</h3>
+          <p>Seeded creatures with three horn types (spiral ram, segmented, branched) and three petal mantles (layered, fringed, blooming), plus continuous variation in skull, beak, torso, paws and petals. Petals are sampled from bicubic Bézier patches; horn bands and petal veins are runtime textures. Head tilt, mantle flutter and horn sway animate independently.</p>
+        </div>
+
+        <div class="pcg-item">
+          <div class="ph"><strong>Placeholder</strong>Reef Flocking — screen recording (10–20 s)<br><span style="font-size:12px">assets/images/pcg/reef-flocking.mp4 · press Space to scatter, then let schools re-form</span></div>
+          <div class="when" style="margin-top:14px">Project 4</div>
+          <h3>Reef Flocking</h3>
+          <p>A top-down fish-schooling simulation around five reefs. Each fish steers by flock centering, velocity matching, collision avoidance and wandering, plus reef and wall avoidance; every behaviour can be toggled live, and fading wakes show how schools split around an obstacle and regroup. (Try the browser version above.)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:24px;padding-bottom:0">
+    <div class="wrap">
+      <div class="section-label">Live sketch — street grid</div>
+      <div class="demo">
+        <div class="stage" style="min-height:360px;background:#f4f1ea"><canvas id="streets" width="800" height="560" aria-label="Generated street grid"></canvas></div>
+        <div class="panel">
+          <h4>Seed</h4>
+          <div class="ctl-row"><input id="street-seed" type="number" value="12345" style="font:inherit;padding:7px 10px;border:1px solid var(--hair);border-radius:8px;width:120px"><button class="ctl-btn" id="street-gen">Generate</button><button class="ctl-btn solid" id="street-new">New seed</button></div>
+          <p id="street-info" style="margin:0;font-size:13px;color:var(--muted)"></p>
+          <p style="margin:0;color:var(--muted);font-size:13.5px">The same algorithm as Project 1, flattened to 2D: random street spacing, partial deletion, neighbour-based cell types (rounded corners mark turns, dashed lines mark straights), a river with bridges, and buildings placed only where a 3×3 area is clear. Same seed, same city.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proj-gallery" style="padding-top:8px">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:22px">
+      <figure style="margin:0"><img style="max-width:720px" src="../assets/images/pcg/creatures-bezier-wireframe.png" alt="Bézier patch wireframe of a creature petal" loading="lazy"><figcaption class="demo-caption" style="margin-top:8px">Petal geometry: bicubic Bézier patches sampled into meshes at runtime.</figcaption></figure>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="proj-nav">
+      <a href="llm-judge-reliability.html">← LLM Judges for Code Patches</a>
+      <a href="shapegrammarbench.html">Next: ShapeGrammarBench →</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="mailto:mengy7267@gmail.com">mengy7267@gmail.com</a>
+      <a href="https://www.linkedin.com/in/kristen-meng-leed-ga-b4aa1a289" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/KristenMeng" target="_blank" rel="noopener">GitHub</a>
+      <a href="../assets/resume/Kristen_Meng_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+    <div class="copyright">© 2026 Kristen Meng</div>
+  </div>
+</footer>
+<script src="../assets/js/pcg.js"></script>
+</body>
+</html>

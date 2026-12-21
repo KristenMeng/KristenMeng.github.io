@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape Grammar Studies — Kristen Meng</title>
+<meta name="description" content="Three Shape Machine studies: ripple patterns, plan-informed facade modification, and boundary-controlled branching.">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../index.html">Kristen Meng</a>
+    <nav class="main-nav">
+      <a href="../work.html" class="active">Work</a>
+      <a href="../about.html">About</a>
+      <a class="btn-resume" href="../assets/resume/Kristen_Meng_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="proj-hero">
+    <div class="wrap">
+      <a class="back" href="../work.html">← All Work</a>
+      <div class="tags">Shape Computation · Shape Machine</div>
+      <h1>Shape Grammar Studies</h1>
+      <p class="subtitle">Three shorter studies from the Shape Grammars course, each a working rule system in Shape Machine (Rhino): growth into a pattern, conditional rules that read a plan to fix an elevation, and branching that responds to a boundary.</p>
+      <div class="proj-meta"><div><span>Year</span>Fall 2026</div><div><span>Course</span>ARCH 6508 Shape Grammars</div><div><span>Instructor</span>Prof. Athanassios Economou</div><div><span>Tools</span>Shape Machine, DrawScript, Rhino</div></div>
+    </div>
+  </section>
+
+  <section style="padding-top:28px">
+    <div class="wrap">
+      <div class="subprojects">
+        <div class="subproject pcg-item">
+          <h3>From Ripples to Patterns</h3>
+          <div class="when">Project 1 · with Zining</div>
+          <video src="../assets/images/shape-grammar-studies/project1.mp4" poster="../assets/images/shape-grammar-studies/project1-poster.jpg" style="aspect-ratio:auto;object-fit:contain;background:#fff;max-height:640px" autoplay muted loop playsinline aria-label="Rule sequence growing ripples into a continuous pattern"></video>
+          <p style="margin-top:12px">Can random circular growth turn into an ordered, continuous pattern through simple shape rules? Four rule groups: seed randomisation on a grid (R1), concentric ripple growth with parallel or random selection (R2), responses to local relationships — isolated circles get a four-petal motif, tangent circles a star connector, overlaps are removed (R3) — and clean-up (R4). The concave voids were not designed by any rule; they emerge from the repeated local ones.</p>
+        </div>
+        <div class="subproject pcg-item">
+          <h3>Plan-Informed Facade Modification</h3>
+          <div class="when">Study 2</div>
+          <video src="../assets/images/shape-grammar-studies/study2.mp4" poster="../assets/images/shape-grammar-studies/study2-poster.jpg" style="aspect-ratio:auto;object-fit:contain;background:#fff;max-height:640px" autoplay muted loop playsinline aria-label="Conditional rules reading a plan to modify facade windows"></video>
+          <p style="margin-top:12px">Plan and elevation side by side: conditional DrawScript rules recognise a window, check what room it belongs to in the plan, branch to a different rule set if the pair is a pre-defined conflict (say, a large window on a bathroom), rewrite it, and re-match until no conflict remains. The same elevation edit ends differently under different plan contexts.</p>
+        </div>
+        <div class="subproject pcg-item">
+          <h3>Stochastic Branching with Boundary Control</h3>
+          <div class="when">Study 3</div>
+          <video src="../assets/images/shape-grammar-studies/study3.mp4" poster="../assets/images/shape-grammar-studies/study3-poster.jpg" style="aspect-ratio:auto;object-fit:contain;background:#fff;max-height:640px" autoplay muted loop playsinline aria-label="Branching growth at three boundary distances"></video>
+          <p style="margin-top:12px">An L-system-like branching grammar embedded in Shape Machine, where a boundary line changes which rules may fire. The same rules and seed, run against a farther, intermediate and nearer boundary, produce three different growth habits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="proj-nav">
+      <a href="shapegrammarbench.html">← ShapeGrammarBench</a>
+      <a href="thermomorph.html">Next: Thermomorph →</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="mailto:mengy7267@gmail.com">mengy7267@gmail.com</a>
+      <a href="https://www.linkedin.com/in/kristen-meng-leed-ga-b4aa1a289" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/KristenMeng" target="_blank" rel="noopener">GitHub</a>
+      <a href="../assets/resume/Kristen_Meng_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+    <div class="copyright">© 2026 Kristen Meng</div>
+  </div>
+</footer>
+</body>
+</html>
