@@ -146,7 +146,7 @@ section{padding:56px 0}
 .work-grid .thumb{aspect-ratio:16/11}
 
 /* ---------- about page ---------- */
-.about-top{display:grid;grid-template-columns:220px 1fr;gap:56px;align-items:start;padding:72px 0 24px}
+.about-top{display:grid;grid-template-columns:220px 1fr;gap:56px;align-items:start;max-width:var(--max);margin:0 auto;padding:72px 24px 24px}
 .about-photo{
   width:220px;height:220px;border-radius:50%;overflow:hidden;background:#eee;border:1px solid var(--hair);
 }
