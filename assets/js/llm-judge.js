@@ -4,7 +4,7 @@
   var P = [
     { n: 'Baseline', calls: 1, d: 'One judge model, a generic prompt, one judgment per patch. The judge sees the GitHub issue, the candidate patch and code context chosen by a fixed, deterministic procedure.' },
     { n: 'Rubric', calls: 1, d: 'Same judge, but with structured evaluation criteria: does the patch address the issue, handle edge cases, avoid regressions?' },
-    { n: 'Self-consistency', calls: 5, d: 'The rubric judge answers five times at a fixed non-zero temperature; the majority vote is the prediction.' },
+    { n: 'Self-consistency', calls: 5, d: 'The rubric judge answers five times with the provider\'s default sampling settings; the majority vote is the prediction.' },
     { n: 'Multi-judge', calls: 3, d: 'Three different judge models each answer once with the rubric; majority vote across models.' },
     { n: 'Full protocol', calls: 15, d: 'Three models × five samples each. Vote within each model, then across models — 15 calls for every patch.' }
   ];
